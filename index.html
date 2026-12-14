@@ -1,61 +1,71 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html>
 <head>
-
-    <title>Parking System</title>
-
+    <meta charset="UTF-8">
+    <title>Parking System - Home</title>
     <link rel="stylesheet" href="styles.css">
-
 </head>
 
 <body>
 
     <header id="header">
 
-        <h1>Parking System</h1>
-
         <div class="menu">
-
-            <a href="index.html">Home</a>
-            <a href="login.html">Login</a>
-            <a href="register.html">Register</a>
-            <a href="parking.html">Parking</a>
-            <a href="booking.html">Booking</a>
-            <a href="cancel.html">Cancel Booking</a>
-            <a href="profile.html">Profile</a>
-            <a href="admin.html">Admin</a>
-
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="parking.php">Parking</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="cancel.html">Cancel Booking</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
         </div>
 
     </header>
 
     <section id="content">
 
-        <h2>Parking System</h2>
+        <h1>Welcome to Parking System</h1>
 
-        <p>Smart Parking for a Better Tomorrow</p>
+        <h2>Smart Parking Management</h2>
 
-        <section id="welcome">
-
-            <h3>Welcome to Parking System</h3>
+        <div class="welcome">
 
             <p>
-                Find available parking spaces easily and book your parking
-                space quickly and conveniently.
+                Welcome to our Parking System.
+                Our system helps users find and book
+                available parking spaces easily.
             </p>
 
             <p>
-                Our system helps you save time and manage your parking with ease.
+                You can register, login, view parking
+                availability and manage your bookings.
             </p>
 
-            <a href="login.html">Get Started</a>
+            <span class="highlight">
+                Find Your Parking Space Easily!
+            </span>
 
-        </section>
+            <br><br>
+
+            <a href="parking.php" class="back-home">
+                View Parking
+            </a>
+
+            <br><br>
+
+            <button type="button" id="welcomeButton">
+                Welcome
+            </button>
+
+            <p id="welcomeMessage"></p>
+
+        </div>
 
     </section>
 
-</body>
+    <script src="index.js"></script>
 
+</body>
 </html>

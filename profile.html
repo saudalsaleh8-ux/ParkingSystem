@@ -1,52 +1,37 @@
+
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html>
 <head>
-
-    <title>Profile - Parking System</title>
-
+    <meta charset="UTF-8">
+    <title>Profile</title>
     <link rel="stylesheet" href="styles.css">
-
 </head>
-
 <body>
 
     <h1>User Profile</h1>
 
-    <form id="profileForm" name="profileForm">
+    <form id="profileForm">
 
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name">
+        <label>Name:</label>
+        <input type="text" id="name" required>
 
-        <br><br>
+        <label>Email:</label>
+        <input type="email" id="email" required>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email">
-
-        <br><br>
-
-        <label for="phone">Phone:</label>
-        <input type="text" id="phone" name="phone">
-
-        <br><br>
+        <label>Phone:</label>
+        <input type="tel" id="phone"
+               pattern="[0-9]{10}" required>
 
         <input type="submit" value="Update Profile">
 
     </form>
 
-    <br>
+    <p id="message"></p>
 
-    <a href="booking.html">Book Parking</a>
+    <a href="booking.html" class="back-home">Booking</a>
+    <a href="index.php" class="back-home">Home</a>
 
-    <br><br>
-
-    <a href="cancel.html">Cancel Booking</a>
-
-    <br><br>
-
-    <a href="index.html">Back to Home</a>
+    <script src="profile.js"></script>
 
 </body>
-
 </html>

@@ -1,45 +1,92 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-
+    <meta charset="UTF-8">
     <title>Booking - Parking System</title>
-
     <link rel="stylesheet" href="styles.css">
-
 </head>
 
 <body>
 
     <h1>Book a Parking Space</h1>
 
-    <form id="bookingForm" name="bookingForm">
+    <form id="bookingForm"
+          action="booking.php"
+          method="POST"
+          enctype="multipart/form-data"
+          onsubmit="return validateBookingForm();">
 
         <label for="name">Name:</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" required>
 
         <br><br>
 
         <label for="email">Email:</label>
-        <input type="email" id="email" name="email">
+        <input type="email" id="email" name="email" required>
 
         <br><br>
 
         <label for="phone">Phone:</label>
-        <input type="text" id="phone" name="phone">
+        <input type="tel" id="phone" name="phone"
+               pattern="[0-9]{10}" required>
+
+        <br><br>
+
+        <label for="floor">Select Floor:</label>
+        <select id="floor" name="floor" required>
+            <option value="">Choose Floor</option>
+            <option value="1">Floor 1</option>
+            <option value="2">Floor 2</option>
+            <option value="3">Floor 3</option>
+            <option value="4">Floor 4</option>
+            <option value="5">Floor 5</option>
+        </select>
 
         <br><br>
 
         <label for="parkingID">Parking ID:</label>
-        <input type="text" id="parkingID" name="parkingID">
+        <select id="parkingID" name="parkingID" required>
+            <option value="">Select Floor First</option>
+        </select>
 
         <br><br>
+
+        <div id="disabilitySection" style="display:none;">
+
+            <h3>Special Needs Parking Verification</h3>
+
+            <label for="disabilityCard">
+                Disability Card Number:
+            </label>
+
+            <input type="text" id="disabilityCard"
+                   name="disabilityCard">
+
+            <br><br>
+
+            <label for="cardImage">
+                Upload Disability Card Image:
+            </label>
+
+            <input type="file"
+                   id="cardImage"
+                   name="cardImage"
+                   accept="image/jpeg,image/png,image/webp">
+
+            <p>Allowed formats: JPG, PNG, WEBP. Maximum size: 2 MB.</p>
+
+            <br>
+
+        </div>
 
         <label for="date">Booking Date:</label>
-        <input type="text" id="date" name="date">
+        <input type="date" id="date" name="date" required>
 
         <br><br>
+
+        <p id="message"></p>
 
         <input type="submit" value="Book Parking">
 
@@ -47,12 +94,84 @@
 
     <br>
 
-    <a href="parking.html">View Parking Spaces</a>
+    <a href="parking.php" class="back-home">View Parking Spaces</a>
 
     <br><br>
 
-    <a href="index.html">Back to Home</a>
+    <a href="index.php" class="back-home">Back to Home</a>
+
+    <script src="booking.js"></script>
+
+    <script>
+
+        const floorSelect = document.getElementById("floor");
+        const parkingSelect = document.getElementById("parkingID");
+        const disabilitySection = document.getElementById("disabilitySection");
+        const disabilityCard = document.getElementById("disabilityCard");
+        const cardImage = document.getElementById("cardImage");
+
+        floorSelect.addEventListener("change", function () {
+
+            parkingSelect.innerHTML =
+                '<option value="">Choose Parking</option>';
+
+            if (this.value === "") {
+                updateDisabilityField();
+                return;
+            }
+
+            for (let i = 1; i <= 100; i++) {
+
+                let number = String(i).padStart(3, "0");
+                let parkingID = "F" + this.value + "-P" + number;
+
+                let option = document.createElement("option");
+
+                option.value = parkingID;
+
+                if (i >= 81) {
+                    option.textContent = parkingID + " - Special Needs";
+                } else {
+                    option.textContent = parkingID + " - Regular";
+                }
+
+                parkingSelect.appendChild(option);
+            }
+
+            updateDisabilityField();
+        });
+
+        parkingSelect.addEventListener("change", updateDisabilityField);
+
+        function updateDisabilityField() {
+
+            let selectedParking = parkingSelect.value;
+            let parkingNumber = Number(selectedParking.slice(-3));
+
+            let isSpecial =
+                selectedParking !== "" && parkingNumber >= 81;
+
+            disabilitySection.style.display =
+                isSpecial ? "block" : "none";
+
+            disabilityCard.required = isSpecial;
+            cardImage.required = isSpecial;
+
+            if (!isSpecial) {
+                disabilityCard.value = "";
+                cardImage.value = "";
+            }
+        }
+
+        // Set minimum booking date to today
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        document.getElementById("date").min = localDate;
+
+    </script>
 
 </body>
-
 </html>

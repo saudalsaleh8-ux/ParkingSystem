@@ -1,7 +1,10 @@
+
+/* Universal Selector */
 * {
     font-family: Arial;
 }
 
+/* Body */
 body {
     margin: 0;
     min-height: 100vh;
@@ -12,6 +15,16 @@ body {
     color: white;
 }
 
+/* Element Selectors */
+h1, h2, h3 {
+    color: white;
+}
+
+p, label {
+    color: white;
+}
+
+/* Header */
 #header {
     position: fixed;
     left: 0;
@@ -24,18 +37,30 @@ body {
     text-align: left;
 }
 
-h1 {
-    color: white;
+#header h1 {
     font-size: 32px;
     text-align: left;
     margin-bottom: 60px;
 }
 
+/* Class Selector */
 .menu {
     font-size: 24px;
     text-align: left;
 }
 
+/* Navigation List */
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    margin: 0;
+}
+
+/* Descendant Selector */
 .menu a {
     display: block;
     color: white;
@@ -44,33 +69,53 @@ h1 {
     margin: 10px 0;
 }
 
+/* Link Pseudo-Classes */
+.menu a:link {
+    color: white;
+}
+
+.menu a:visited {
+    color: white;
+}
+
 .menu a:hover {
     background-color: #e5b54d;
     color: #17232b;
 }
 
-#content {
-    margin-left: 260px;
-    padding-top: 70px;
-    text-align: center;
+.menu a:active {
+    background-color: #e5b54d;
+    color: #17232b;
 }
 
+/* Main Content - Layout */
+#content {
+    margin-left: 260px;
+    padding: 70px 30px 30px;
+    text-align: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+/* Child Selector */
 #content > h2 {
-    color: white;
     font-size: 64px;
     margin-bottom: 10px;
 }
 
 #content > p {
-    color: white;
     font-size: 20px;
 }
 
+/* Welcome Box - Box Model */
 #welcome {
     background-color: white;
     width: 500px;
+    max-width: 80%;
     padding: 40px;
     margin: 60px auto;
+    border: 3px solid #e5b54d;
+    box-sizing: border-box;
     text-align: center;
 }
 
@@ -86,6 +131,7 @@ h1 {
     line-height: 1.6;
 }
 
+/* Welcome Link */
 #welcome a {
     display: block;
     background-color: #17232b;
@@ -94,6 +140,7 @@ h1 {
     padding: 15px;
     margin-top: 25px;
     font-size: 18px;
+    box-sizing: border-box;
 }
 
 #welcome a:hover {
@@ -101,59 +148,176 @@ h1 {
     color: #17232b;
 }
 
+/* Body Direct Child Selector */
 body > a {
+    display: inline-block;
     color: white;
     text-decoration: none;
     font-size: 24px;
-    margin-left: 30px;
+    margin: 10px 30px;
 }
 
 body > a:hover {
     color: #e5b54d;
 }
 
-input[type="text"] {
+/* Attribute Selectors */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"] {
     font-size: 16px;
+    padding: 8px;
 }
 
-input[type="email"] {
-    font-size: 16px;
-}
-
+/* Form Descendant Selectors */
 form input {
     margin: 5px;
 }
 
+form label {
+    display: inline-block;
+    margin: 5px;
+}
+
+/* Adjacent Sibling Selector */
 h1 + form {
     text-align: center;
 }
 
+/* General Sibling Selector */
 h1 ~ a {
-    font-size: 16px;
+    font-size: 24px;
 }
 
-h2,
-h3 {
-    color: white;
+/* Form Pseudo-Classes */
+input:focus {
+    outline: 2px solid #e5b54d;
 }
 
-p {
-    color: white;
+input:required {
+    border: 2px solid #17232b;
 }
 
-label {
-    color: white;
+input:valid {
+    background-color: #e8ffe8;
 }
 
+input:invalid:not(:placeholder-shown) {
+    background-color: #ffe8e8;
+}
+
+/* Table - Box Model */
 table {
     color: white;
+    border-collapse: collapse;
+    margin: 20px auto;
+    max-width: 100%;
 }
 
-th,
-td {
+th, td {
     color: white;
+    border: 1px solid white;
+    padding: 12px;
 }
 
 th {
     color: #e5b54d;
+}
+
+/* Grouping Selector */
+th, h2 {
+    font-weight: bold;
+}
+
+/* Specificity Example */
+h2 {
+    color: red;
+}
+
+#content > h2 {
+    color: white;
+}
+
+/* Span */
+.highlight {
+    color: #b8860b;
+    font-weight: bold;
+}
+
+/* Back to Home Link */
+.back-home {
+    display: inline-block;
+    background-color: #17232b;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    margin: 20px;
+    border: 2px solid #e5b54d;
+    box-sizing: border-box;
+}
+
+.back-home:hover {
+    background-color: #e5b54d;
+    color: #17232b;
+}
+
+/* PHP Response Pages */
+
+.response-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.response-box {
+    background-color: white;
+    width: 500px;
+    max-width: 95%;
+    padding: 40px;
+    border: 3px solid #e5b54d;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.response-box h1 {
+    color: #17232b;
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.response-box p {
+    color: #17232b;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.response-success {
+    color: green !important;
+    font-weight: bold;
+}
+
+.response-error {
+    color: #d32f2f !important;
+    font-weight: bold;
+}
+
+.response-button {
+    display: inline-block;
+    background-color: #17232b;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    margin: 10px 5px;
+    border: 2px solid #e5b54d;
+    font-size: 16px;
+}
+
+.response-button:hover {
+    background-color: #e5b54d;
+    color: #17232b;
 }

@@ -1,207 +1,151 @@
+
+<?php
+require_once "db.php";
+
+// Get all active bookings
+$sql = "SELECT parking_id FROM bookings WHERE status = 'Booked'";
+$result = mysqli_query($conn, $sql);
+
+if (!$result) {
+    die("Database error: " . mysqli_error($conn));
+}
+
+$bookedSlots = [];
+
+while ($row = mysqli_fetch_assoc($result)) {
+    $bookedSlots[] = $row["parking_id"];
+}
+
+mysqli_free_result($result);
+mysqli_close($conn);
+
+// Select floor
+$floor = isset($_GET["floor"]) ? (int)$_GET["floor"] : 1;
+
+if ($floor < 1 || $floor > 5) {
+    $floor = 1;
+}
+?>
+
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html>
 <head>
-
-    <title>Parking - Parking System</title>
-
+    <meta charset="UTF-8">
+    <title>Parking System</title>
     <link rel="stylesheet" href="styles.css">
 
+    <style>
+        .floor-selector {
+            margin: 20px 0;
+        }
+
+        .floor-selector a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 4px;
+            background-color: #ddd;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .floor-selector a.active {
+            background-color: #2675bd;
+            color: white;
+        }
+
+        .parking-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .parking-table th,
+        .parking-table td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .booked {
+            color: red;
+            font-weight: bold;
+        }
+
+        .special {
+            color: #2675bd;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Available Parking Spaces</h1>
+    <h1>Parking Availability</h1>
 
-    <h2>Parking Building</h2>
+    <h2>Floor <?php echo $floor; ?></h2>
 
-    <p>
-        The parking building has 4 floors.
-        Each floor contains 250 parking spaces.
-        Total parking spaces: 1000.
-    </p>
+    <div class="floor-selector">
+        <?php for ($i = 1; $i <= 5; $i++) { ?>
+            <a
+                href="parking.php?floor=<?php echo $i; ?>"
+                class="<?php echo ($floor == $i) ? 'active' : ''; ?>">
+                Floor <?php echo $i; ?>
+            </a>
+        <?php } ?>
+    </div>
 
-    <h2>Floor 1</h2>
+    <table class="parking-table">
+        <tr>
+            <th>Parking ID</th>
+            <th>Type</th>
+            <th>Status</th>
+        </tr>
 
-    <table border="1">
+        <?php
+        for ($i = 1; $i <= 100; $i++) {
 
-        <thead>
+            $parkingID = "F" . $floor . "-P" . str_pad($i, 3, "0", STR_PAD_LEFT);
 
-            <tr>
-                <th>Parking ID</th>
-                <th>Location</th>
-                <th>Status</th>
-            </tr>
+            $isBooked = in_array($parkingID, $bookedSlots);
 
-        </thead>
+            $isSpecial = ($i >= 81);
 
-        <tbody>
+            if ($isBooked) {
+                $status = "Booked";
+                $statusClass = "booked";
+            } else {
+                $status = "Available";
+                $statusClass = "available";
+            }
 
-            <tr>
-                <td>F1-P001</td>
-                <td>Floor 1</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F1-P002</td>
-                <td>Floor 1</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F1-P003</td>
-                <td>Floor 1</td>
-                <td>Booked</td>
-            </tr>
+            $type = $isSpecial ? "Special Needs" : "Regular";
+        ?>
 
             <tr>
-                <td>F1-P004</td>
-                <td>Floor 1</td>
-                <td>Available</td>
+                <td><?php echo htmlspecialchars($parkingID); ?></td>
+
+                <td class="<?php echo $isSpecial ? 'special' : ''; ?>">
+                    <?php echo $type; ?>
+                </td>
+
+                <td class="<?php echo $statusClass; ?>">
+                    <?php echo $status; ?>
+                </td>
             </tr>
 
-        </tbody>
-
-    </table>
-
-    <h2>Floor 2</h2>
-
-    <table border="1">
-
-        <thead>
-
-            <tr>
-                <th>Parking ID</th>
-                <th>Location</th>
-                <th>Status</th>
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-            <tr>
-                <td>F2-P001</td>
-                <td>Floor 2</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F2-P002</td>
-                <td>Floor 2</td>
-                <td>Booked</td>
-            </tr>
-
-            <tr>
-                <td>F2-P003</td>
-                <td>Floor 2</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F2-P004</td>
-                <td>Floor 2</td>
-                <td>Available</td>
-            </tr>
-
-        </tbody>
-
-    </table>
-
-    <h2>Floor 3</h2>
-
-    <table border="1">
-
-        <thead>
-
-            <tr>
-                <th>Parking ID</th>
-                <th>Location</th>
-                <th>Status</th>
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-            <tr>
-                <td>F3-P001</td>
-                <td>Floor 3</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F3-P002</td>
-                <td>Floor 3</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F3-P003</td>
-                <td>Floor 3</td>
-                <td>Booked</td>
-            </tr>
-
-            <tr>
-                <td>F3-P004</td>
-                <td>Floor 3</td>
-                <td>Available</td>
-            </tr>
-
-        </tbody>
-
-    </table>
-
-    <h2>Floor 4</h2>
-
-    <table border="1">
-
-        <thead>
-
-            <tr>
-                <th>Parking ID</th>
-                <th>Location</th>
-                <th>Status</th>
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-            <tr>
-                <td>F4-P001</td>
-                <td>Floor 4</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F4-P002</td>
-                <td>Floor 4</td>
-                <td>Booked</td>
-            </tr>
-
-            <tr>
-                <td>F4-P003</td>
-                <td>Floor 4</td>
-                <td>Available</td>
-            </tr>
-
-            <tr>
-                <td>F4-P004</td>
-                <td>Floor 4</td>
-                <td>Available</td>
-            </tr>
-
-        </tbody>
+        <?php } ?>
 
     </table>
 
     <br>
 
-    <a href="index.html">Back to Home</a>
+    <a href="booking.html" class="back-home">Book Parking</a>
+    <a href="index.php" class="back-home">Home</a>
 
 </body>
-
 </html>

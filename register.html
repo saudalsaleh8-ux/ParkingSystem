@@ -1,49 +1,95 @@
+
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html>
 <head>
-
+    <meta charset="UTF-8">
     <title>Register - Parking System</title>
-
     <link rel="stylesheet" href="styles.css">
-
 </head>
-
 <body>
 
-    <h1>Register</h1>
+    <header id="header">
+        <div class="menu">
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="parking.html">Parking</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="cancel.html">Cancel Booking</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </header>
 
-    <form id="registerForm" name="registerForm">
+    <section id="content">
+        <h1>Create Account</h1>
 
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name">
+        <div class="welcome">
 
-        <br><br>
+            <form id="registerForm"
+                  action="register.php"
+                  method="POST"
+                  onsubmit="return validateRegisterForm();">
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email">
+                <label>Name:</label>
+                <input type="text" id="name" name="name" required>
 
-        <br><br>
+                <label>Email:</label>
+                <input type="email" id="email" name="email" required>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
+                <label>Password:</label>
+                <input type="password" id="password" name="password"
+                       minlength="8" required>
 
-        <br><br>
+                <label>Phone:</label>
+                <input type="tel" id="phone" name="phone"
+                       pattern="[0-9]{10}" required>
 
-        <label for="phone">Phone:</label>
-        <input type="text" id="phone" name="phone">
+                <label>Security Question:</label>
+                <select id="security_question"
+                        name="security_question" required>
 
-        <br><br>
+                    <option value="">Select a security question</option>
 
-        <input type="submit" value="Register">
+                    <option value="What is your mother's first name?">
+                        What is your mother's first name?
+                    </option>
 
-    </form>
+                    <option value="What is the name of your first school?">
+                        What is the name of your first school?
+                    </option>
 
-    <br>
+                    <option value="What city were you born in?">
+                        What city were you born in?
+                    </option>
 
-    <a href="index.html">Back to Home</a>
+                    <option value="What was your childhood nickname?">
+                        What was your childhood nickname?
+                    </option>
+                </select>
+
+                <label>Security Answer:</label>
+                <input type="text" id="security_answer"
+                       name="security_answer" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <p>Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+
+            <a href="index.php" class="back-home">Back Home</a>
+
+        </div>
+    </section>
+
+    <script src="register.js"></script>
 
 </body>
-
 </html>
