@@ -1,0 +1,5 @@
+db.php
+test_db.php
+private_uploads/
+*.sql
+.env
